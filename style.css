@@ -1,0 +1,347 @@
+/* ==========================================
+   🎨 streech 7 ビジュアルシステム
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.streech-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 🟩 ヘッダーバー */
+.top-bar {
+    background-color: #52c47d;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 95px;
+    border-bottom: 4px solid #3ca864;
+}
+
+.brand-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-v5 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+}
+
+.file-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 2px;
+    align-items: center;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.9;
+}
+.menu-btn:hover { opacity: 1; }
+
+/* iPad対応ファイル入力欄スタイル */
+.menu-file-input {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 150px;
+    background: none;
+    border: none;
+    outline: none;
+}
+.menu-file-input::-webkit-file-upload-button {
+    background: none;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.system-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.turbo-btn {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.turbo-btn.active {
+    background-color: #ffde59;
+    color: #333;
+    border-color: #ffde59;
+    box-shadow: 0 0 8px #ffde59;
+}
+
+.fps-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* 🏢 メインレイアウト */
+.main-content {
+    flex: 1;
+    display: flex;
+    padding: 15px;
+    gap: 15px;
+    height: calc(100vh - 95px);
+}
+
+.left-panel {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.username-area {
+    font-size: 18px;
+    color: #73a942;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.username-area input {
+    font-size: 18px;
+    color: #73a942;
+    font-weight: bold;
+    background: none;
+    border: none;
+    border-bottom: 2px dashed #73a942;
+    width: 120px;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.block-palette-container {
+    position: relative;
+    flex: 1;
+    background-color: #f1ebd1;
+    border-radius: 8px;
+    padding: 15px;
+    overflow-y: auto;
+    border: 2px solid #dfd8b8;
+}
+
+.close-tab-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.section-hint {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.extension-btn {
+    background-color: #34495e;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 3px 0 #2c3e50;
+}
+
+/* 🖥️ 右側パネル */
+.right-panel {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stage-controls {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+}
+
+.stage-controls button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* ステージ */
+.stage-canvas {
+    height: 240px;
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 25px 25px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 🍎 拡張機能: food-stage */
+#food-stage-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.stage-apple {
+    width: 30px;
+    height: 30px;
+    background-color: #ff4d4d;
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    bottom: 25px;
+    left: 70%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    animation: spawnPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.stage-apple::before {
+    content: ""; position: absolute; top: -5px; left: 13px; width: 4px; height: 8px; background-color: #2b8a3e; border-radius: 2px;
+}
+@keyframes spawnPop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* 🦆 スプライト: tomeey */
+#stage-actor {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: center bottom;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --bird-color: #ffd43b;
+    left: calc(50% - 22px);
+    bottom: 20px;
+}
+
+.tomeey-hair {
+    width: 4px; height: 10px; background-color: #ff6b6b; border-radius: 2px; margin-bottom: -2px; z-index: 2;
+}
+.tomeey-head {
+    width: 44px; height: 36px; background-color: var(--bird-color); border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.tomeey-eye { width: 5px; height: 5px; background-color: #212529; border-radius: 50%; position: absolute; top: 14px; }
+.eye-l { left: 12px; } .eye-r { right: 12px; }
+.tomeey-beak {
+    width: 12px; height: 8px; background-color: #fd7e14; border-radius: 0 0 6px 6px; position: absolute; top: 20px; left: 16px;
+}
+
+.tomeey-body {
+    width: 34px;
+    height: 55px;
+    background-color: var(--bird-color);
+    border-radius: 17px 17px 12px 12px;
+    margin-top: -8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    transition: height 0.2s ease;
+}
+
+.tomeey-legs { display: flex; justify-content: space-between; width: 20px; margin-top: -2px; }
+.leg-l, .leg-r { width: 3px; height: 12px; background-color: #fd7e14; position: relative; }
+.leg-l::after, .leg-r::after { content: ""; position: absolute; bottom: 0; left: -3px; width: 8px; height: 3px; background-color: #fd7e14; border-radius: 2px; }
+
+.workspace-container { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.workspace {
+    flex: 1; border: 2px dashed #ccc; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; background-color: #fafafa;
+}
+.workspace-hint { font-size: 12px; margin-top: 4px; color: #777; }
+
+/* 🧱 ブロック装飾 */
+.streech-block {
+    color: white; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; position: relative; display: inline-block; align-self: flex-start; margin-bottom: 5px;
+}
+.block-blue-style { background-color: #4c73f5; box-shadow: 0 3px 0 #3b5bdb; }
+.block-purple-style { background-color: #9c36b5; box-shadow: 0 3px 0 #702483; }
+.block-food-style { background-color: #e67e22; box-shadow: 0 3px 0 #d35400; }
+.block-orange-style { background-color: #ff922b; box-shadow: 0 3px 0 #d9480f; }
+
+.workspace .streech-block:hover { background-color: #ff4d4d !important; box-shadow: 0 3px 0 #e63939 !important; }
+.workspace .streech-block:hover::after { content: " ✖"; font-weight: bold; }
+
+/* 🎬 ロード画面 */
+#loading-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #1a1b1e; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; opacity: 1; transition: opacity 0.4s ease, visibility 0.4s;
+}
+#loading-screen.fade-out { opacity: 0; visibility: hidden; }
+.tower-container { position: relative; width: 120px; height: 150px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.loading-block { width: 100px; height: 28px; border-radius: 6px; margin-top: 2px; opacity: 0; position: relative; }
+.loading-block::before { content: ""; position: absolute; top: -5px; left: 15px; width: 20px; height: 6px; border-radius: 3px 3px 0 0; background-color: inherit; }
+
+.block-red    { background-color: #ff5c5c; animation: dropBlock 0.3s 0.1s forwards, crumbleRed 0.4s 1.8s ease-in forwards; }
+.block-orange { background-color: #ff922b; animation: dropBlock 0.3s 0.4s forwards, crumbleOrange 0.4s 1.8s ease-in forwards; }
+.block-blue   { background-color: #4c6ef5; animation: dropBlock 0.3s 0.7s forwards, crumbleBlue 0.4s 1.8s ease-in forwards; }
+.block-green  { background-color: #51cf66; animation: dropBlock 0.3s 1.0s forwards, crumbleGreen 0.4s 1.8s ease-in forwards; }
+
+@keyframes dropBlock { 0% { transform: translateY(-100px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes crumbleRed { 100% { transform: translate(-60px, 40px) rotate(-70deg); opacity: 0; filter: blur(3px); } }
+@keyframes crumbleOrange { 100% { transform: translate(50px, 30px) rotate(45deg); opacity: 0; filter: blur(3px); } }
+@keyframes crumbleBlue { 100% { transform: translate(-30px, -10px) rotate(-30deg); opacity: 0; filter: blur(3px); } }
+@keyframes crumbleGreen { 100% { transform: translate(60px, -40px) rotate(90deg); opacity: 0; filter: blur(3px); } }
+
+.loading-text { color: white; font-size: 16px; font-weight: bold; margin-top: 25px; letter-spacing: 2px; animation: pulseText 1.2s infinite ease-in-out; }
+@keyframes pulseText { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+@media screen and (max-width: 768px) {
+    .main-content { flex-direction: column; overflow-y: auto; height: auto; }
+    .left-panel, .right-panel { width: 100%; }
+    .block-palette-container { height: 250px; }
+}
