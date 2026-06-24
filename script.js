@@ -221,11 +221,48 @@
 
             const reader = new FileReader();
             reader.onload = (e) => {
+                try {const reader = new FileReader();
+            reader.onload = (e) => {
                 try {
                     const loadedData = JSON.parse(e.target.result);
                     if (loadedData.appName === "streech5" && workspace) {
                         workspace.innerHTML = '';
                         document.getElementById('username-input').value = loadedData.author;
+                        
+                        // ⚡ 縦に見やすく、綺麗に繋がった復元ループ
                         loadedData.blocks.forEach(blockInfo => {
                             let colorClass = 'block-blue-style';
-if (blockInfo.type.startsWith('stretch')) colorClass = 'block-purple-style';if (blockInfo.type.startsWith('food')) colorClass = 'block-food-style';if (blockInfo.type === 'forever') colorClass = 'block-orange-style';const restoredBlock = document.createElement('div');restoredBlock.className = streech-block ${colorClass};restoredBlock.setAttribute('data-type', blockInfo.type);restoredBlock.textContent = blockInfo.text;restoredBlock.addEventListener('click', (ev) => { ev.stopPropagation(); restoredBlock.remove(); });workspace.appendChild(restoredBlock);});alert('streech 7 プロジェクトを復元しました！');}} catch (err) { alert('読み込みに失敗しました。'); }};reader.readAsText(file);fileLoad.value = '';});}})();
+                            if (blockInfo.type.startsWith('stretch')) {
+                                colorClass = 'block-purple-style';
+                            }
+                            if (blockInfo.type.startsWith('food')) {
+                                colorClass = 'block-food-style';
+                            }
+                            if (blockInfo.type === 'forever') {
+                                colorClass = 'block-orange-style';
+                            }
+
+                            const restoredBlock = document.createElement('div');
+                            restoredBlock.className = 'streech-block ' + colorClass;
+                            restoredBlock.setAttribute('data-type', blockInfo.type);
+                            restoredBlock.textContent = blockInfo.text;
+                            
+                            restoredBlock.addEventListener('click', (ev) => { 
+                                ev.stopPropagation(); 
+                                restoredBlock.remove(); 
+                            });
+                            workspace.appendChild(restoredBlock);
+                        });
+                        alert('streech 7 プロジェクトを復元しました！');
+                    }
+                } catch (err) { 
+                    alert('読み込みに失敗しました。'); 
+                }
+            };
+            reader.readAsText(file);
+            fileLoad.value = ''; 
+        });
+    }
+})();
+
+                    
